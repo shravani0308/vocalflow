@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VocalFlow - Voice to Text</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🎤 VocalFlow</h1>
+            <p class="subtitle">Voice to Text Transcription</p>
+        </header>
+
+        <div class="balance-section">
+            <div class="balance-card">
+                <h3>💰 Deepgram Balance</h3>
+                <p id="deepgram-balance" class="balance-amount">Loading...</p>
+            </div>
+            <div class="balance-card">
+                <h3>🤖 Groq Status</h3>
+                <p id="groq-balance" class="balance-amount">Loading...</p>
+            </div>
+        </div>
+
+        <div class="settings-section">
+            <h2>⚙️ Settings</h2>
+            
+            <div class="form-group">
+                <label for="model">Model:</label>
+                <select id="model">
+                    <option value="nova-3-general">Nova 3 General</option>
+                    <option value="nova-2-general">Nova 2 General</option>
+                    <option value="nova-2">Nova 2</option>
+                    <option value="base">Base</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label for="language">Language:</label>
+                <select id="language">
+                    <option value="en-US">English (US)</option>
+                    <option value="en-GB">English (UK)</option>
+                    <option value="es">Spanish</option>
+                    <option value="fr">French</option>
+                    <option value="de">German</option>
+                    <option value="it">Italian</option>
+                    <option value="pt">Portuguese</option>
+                    <option value="hi">Hindi</option>
+                    <option value="multi">Multi-language</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label>
+                    <input type="checkbox" id="fixSpelling">
+                    Fix Spelling
+                </label>
+            </div>
+
+            <div class="form-group">
+                <label>
+                    <input type="checkbox" id="fixGrammar">
+                    Fix Grammar
+                </label>
+            </div>
+
+            <div class="form-group">
+                <label>
+                    <input type="checkbox" id="codeMixEnabled">
+                    Code Mix:
+                </label>
+                <input type="text" id="codeMix" placeholder="e.g., Hinglish" disabled>
+            </div>
+
+            <div class="form-group">
+                <label>
+                    <input type="checkbox" id="targetLangEnabled">
+                    Target Language:
+                </label>
+                <input type="text" id="targetLang" placeholder="e.g., English" disabled>
+            </div>
+
+            <div class="form-group">
+                <label for="groqModel">Groq Model:</label>
+                <select id="groqModel">
+                    <option value="llama-3.3-70b-versatile">Llama 3.3 70B</option>
+                    <option value="mixtral-8x7b-32768">Mixtral 8x7B</option>
+                </select>
+            </div>
+        </div>
+
+        <div class="recording-section">
+            <button id="recordBtn" class="record-btn">
+                <span class="btn-icon">🎙️</span>
+                <span class="btn-text">Hold to Record</span>
+            </button>
+            <p class="status" id="status">Ready</p>
+            <div class="waveform" id="waveform"></div>
+        </div>
+
+        <div class="transcript-section">
+            <h2>📝 Transcript</h2>
+            <div id="transcript" class="transcript-box">
+                Your transcription will appear here...
+            </div>
+            <button id="copyBtn" class="copy-btn" disabled>📋 Copy to Clipboard</button>
+        </div>
+
+        <footer>
+            <p>💡 Tip: Hold the record button or press <kbd>Space</kbd> to start recording</p>
+        </footer>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
